@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AutoCAD Licencias Pro — Licencias Oficiales</title>
+  <meta name="description" content="AutoCAD Licencias Pro — Compra licencias oficiales de AutoCAD con soporte técnico, precios competitivos y asesoría especializada." />
+  <meta name="theme-color" content="#8b0000" />
+
+  <!-- Favicon estilo AutoCAD (A roja sobre fondo blanco) -->
+  <link rel="icon" href='data:image/svg+xml;utf8,
+    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48">
+      <rect width="100%" height="100%" fill="%23ffffff"/>
+      <text x="50%" y="50%" font-size="26" font-family="Segoe UI, Arial" fill="%238b0000" text-anchor="middle" alignment-baseline="central" font-weight="700">A</text>
+    </svg>'>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root{
+      /* Light theme colors */
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --muted: #6b7280;
+      --text: #111827;
+      --brand-red: #8b0000;
+      --brand-red-dark: #6f0000;
+      --bg-gray: #f5f7fa;
+      --card-shadow: 0 6px 18px rgba(16,24,40,0.06);
+      --accent: #ffd9d9;
+    }
+
+    /* Dark theme variables (will apply when .dark on html) */
+    html.dark {
+      --bg: #0b1220;
+      --surface: #0f1724;
+      --muted: #9ca3af;
+      --text: #e6eef8;
+      --brand-red: #ff6b6b;
+      --brand-red-dark: #ff4b4b;
+      --bg-gray: #081226;
+      --card-shadow: 0 8px 30px rgba(0,0,0,0.6);
+      --accent: #ffd9d9;
+    }
+
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+    body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; margin-top:70px; background: var(--bg); color: var(--text); }
+
+    /* NAV */
+    .navbar { background: var(--surface); box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .navbar-brand { color: var(--brand-red); font-weight: 700; font-size: 1.25rem; letter-spacing: .2px; }
+    .nav-link { color: var(--text); }
+    .nav-link:hover { color: var(--brand-red); }
+
+    /* Theme toggle button */
+    .theme-toggle {
+      background: transparent; border: none; cursor: pointer;
+      width:44px; height:44px; display:inline-flex; align-items:center; justify-content:center;
+      border-radius:10px; transition: transform .25s ease;
+    }
+    .theme-toggle:hover { transform: scale(1.05); }
+
+    /* Animated sun/moon icon */
+    .sun-moon {
+      width:22px; height:22px; display:block; position:relative;
+    }
+    .sun { transition: transform .5s ease, opacity .4s ease; transform-origin:center; }
+    .moon { position:absolute; left:0; top:0; transition: transform .5s ease, opacity .4s ease; transform-origin:center; opacity:0; }
+
+    /* when active (dark mode) show moon, hide sun */
+    html.dark .sun { transform: rotate(90deg) scale(.6); opacity:0; }
+    html.dark .moon { transform: rotate(0deg) scale(1); opacity:1; }
+
+    /* Buttons */
+    .btn-primary, .btn-custom {
+      background: linear-gradient(90deg,var(--brand-red),var(--brand-red-dark));
+      color: #fff; border: none;
+      font-weight: 600; border-radius: 28px;
+      padding: .6rem 1.25rem;
+    }
+    .btn-primary:hover { filter: brightness(.95); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(0deg, rgba(0,0,0,0.15), rgba(0,0,0,0.15)), url('https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      color: #fff; padding: 120px 0; position: relative;
+    }
+    html.dark .hero { filter: brightness(.7) contrast(.9); }
+
+    .feature-icon { width:64px; height:64px; border-radius:12px; display:inline-flex; align-items:center; justify-content:center; background:var(--surface); color:var(--brand-red); font-size:1.5rem; box-shadow: var(--card-shadow); }
+
+    .card-licencia { border-radius: 14px; box-shadow: var(--card-shadow); border: none; background: var(--surface); color: var(--text); }
+    .card-popular { border: 2px solid var(--brand-red); }
+
+    .licencias-section { background: var(--bg-gray); padding: 80px 0; }
+    .testimonios { background: var(--bg); padding: 70px 0; }
+    .contacto-section { background: var(--bg-gray); padding: 80px 0; }
+
+    .footer { background: var(--surface); color: var(--muted); padding: 60px 0 24px; }
+    .footer a { color: var(--muted); text-decoration: none; }
+    .footer a:hover { color: var(--accent); }
+
+    /* WhatsApp floating button */
+    .whatsapp-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 1100;
+      background: #25D366;
+      color: #fff;
+      border-radius: 999px;
+      padding: 12px 16px;
+      box-shadow: 0 12px 36px rgba(15,23,42,0.18);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight:600;
+      text-decoration: none;
+    }
+    .whatsapp-float i { font-size: 1.05rem; }
+
+    /* small screens */
+    @media (max-width:767px){
+      .hero { padding: 80px 0; }
+      .feature-icon { width:56px; height:56px; }
+    }
+
+    /* small cosmetic for inputs on dark */
+    input, textarea, select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+    html.dark input, html.dark textarea, html.dark select {
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">AutoCAD Licencias Pro</a>
+
+      <div class="d-flex align-items-center order-lg-3">
+        <!-- Theme toggle button (sun/moon animated) -->
+        <button id="themeToggle" class="theme-toggle me-2" aria-label="Cambiar modo claro/oscuro" title="Cambiar modo claro/oscuro">
+          <span class="sun-moon" aria-hidden="true">
+            <!-- Sun (visible by default) -->
+            <svg class="sun" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="4" fill="#FFD54F"></circle>
+              <g stroke="#FFD54F" stroke-width="1.2" stroke-linecap="round">
+                <path d="M12 2v2"></path>
+                <path d="M12 20v2"></path>
+                <path d="M4.22 4.22l1.42 1.42"></path>
+                <path d="M18.36 18.36l1.42 1.42"></path>
+                <path d="M2 12h2"></path>
+                <path d="M20 12h2"></path>
+                <path d="M4.22 19.78l1.42-1.42"></path>
+                <path d="M18.36 5.64l1.42-1.42"></path>
+              </g>
+            </svg>
+            <!-- Moon (hidden by default, shown in dark) -->
+            <svg class="moon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0;">
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" fill="#e6eef8"></path>
+            </svg>
+          </span>
+        </button>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#productos">Productos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#caracteristicas">Características</a></li>
+          <li class="nav-item"><a class="nav-link" href="#licencias">Licencias</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonios">Testimonios</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        </ul>
+        <a href="#contacto" class="btn btn-primary ms-lg-3">Hablar con Experto</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero d-flex align-items-center">
+    <div class="container text-center hero-content" data-aos="fade-up">
+      <h1 class="display-4">Licencias Oficiales de <span>AutoCAD</span></h1>
+      <p class="lead mt-3 mb-4">Compra licencias oficiales de AutoCAD con soporte técnico y garantía Autodesk. Versiones 2D/3D, educativas y empresariales.</p>
+      <div class="d-flex justify-content-center gap-3">
+        <a href="#productos" class="btn btn-primary btn-lg">Ver Productos</a>
+        <a href="#contacto" class="btn btn-outline-light btn-lg" style="border-radius:28px; border:1px solid rgba(255,255,255,0.18); color:#fff;">Consulta Gratuita</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS -->
+  <section id="productos" class="py-5">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <h2 class="fw-bold">Nuestros Productos AutoCAD</h2>
+        <p class="text-muted">Encuentra la licencia ideal para tu trabajo profesional o educativo.</p>
+      </div>
+
+      <div class="row g-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="col-md-4">
+          <div class="card h-100 card-licencia">
+            <img src="https://i.imgur.com/L7XHTqL.png" class="card-img-top" alt="AutoCAD 2024">
+            <div class="card-body">
+              <h5 class="card-title fw-bold">AutoCAD 2024</h5>
+              <ul>
+                <li>Diseño 2D y 3D profesional</li>
+                <li>Herramientas de anotación</li>
+                <li>Bloques dinámicos</li>
+                <li>Soporte para nubes de puntos</li>
+              </ul>
+              <a href="#contacto" class="btn btn-primary w-100 mt-2">Solicitar Información</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 card-licencia">
+            <img src="https://i.imgur.com/tsfVgEN.png" class="card-img-top" alt="AutoCAD LT 2024">
+            <div class="card-body">
+              <h5 class="card-title fw-bold">AutoCAD LT 2024</h5>
+              <ul>
+                <li>Diseño 2D optimizado</li>
+                <li>Herramientas de precisión</li>
+                <li>Compatibilidad DWG</li>
+              </ul>
+              <a href="#contacto" class="btn btn-primary w-100 mt-2">Solicitar Información</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 card-licencia">
+            <img src="https://i.imgur.com/GIu5Z4L.png" class="card-img-top" alt="AutoCAD Architecture">
+            <div class="card-body">
+              <h5 class="card-title fw-bold">AutoCAD Architecture</h5>
+              <ul>
+                <li>Documentación automática</li>
+                <li>Objetos arquitectónicos</li>
+                <li>Bibliotecas de materiales</li>
+              </ul>
+              <a href="#contacto" class="btn btn-primary w-100 mt-2">Solicitar Información</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARACTERÍSTICAS -->
+  <section id="caracteristicas" class="py-5" style="background:var(--bg-gray);">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-3" data-aos="fade-up">¿Por Qué Elegir AutoCAD Licencias Pro?</h2>
+      <p class="text-muted mb-5" data-aos="fade-up" data-aos-delay="50">Distribuidor autorizado con asistencia técnica y opciones para empresas y educación.</p>
+
+      <div class="row g-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="col-md-4 col-lg-2 mx-auto text-center">
+          <div class="feature-icon mb-3"><i class="bi bi-shield-check"></i></div>
+          <h6 class="fw-bold">Licencias 100% Originales</h6>
+          <p class="text-muted small">Garantía y soporte oficial.</p>
+        </div>
+
+        <div class="col-md-4 col-lg-2 mx-auto text-center">
+          <div class="feature-icon mb-3"><i class="bi bi-headset"></i></div>
+          <h6 class="fw-bold">Soporte Técnico</h6>
+          <p class="text-muted small">Atención profesional dedicada.</p>
+        </div>
+
+        <div class="col-md-4 col-lg-2 mx-auto text-center">
+          <div class="feature-icon mb-3"><i class="bi bi-cloud-arrow-down"></i></div>
+          <h6 class="fw-bold">Descarga Inmediata</h6>
+          <p class="text-muted small">Entrega instantánea tras la compra.</p>
+        </div>
+
+        <div class="col-md-4 col-lg-2 mx-auto text-center">
+          <div class="feature-icon mb-3"><i class="bi bi-currency-dollar"></i></div>
+          <h6 class="fw-bold">Precios Competitivos</h6>
+          <p class="text-muted small">Descuentos por volumen disponibles.</p>
+        </div>
+
+        <div class="col-md-4 col-lg-2 mx-auto text-center">
+          <div class="feature-icon mb-3"><i class="bi bi-mortarboard"></i></div>
+          <h6 class="fw-bold">Licencias Educativas</h6>
+          <p class="text-muted small">Precios especiales para instituciones.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LICENCIAS -->
+  <section id="licencias" class="licencias-section">
+    <div class="container">
+      <div class="text-center mb-4" data-aos="fade-up">
+        <h2 class="fw-bold">Planes y Licencias</h2>
+        <p class="text-muted">Elige la solución que mejor se adapte a tu flujo de trabajo.</p>
+      </div>
+
+      <div class="row g-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="col-md-4">
+          <div class="p-4 bg-white rounded-4 card-licencia text-center h-100">
+            <h5 class="fw-bold">AutoCAD LT</h5>
+            <p class="text-muted">Perfecto para 2D</p>
+            <ul class="list-unstyled text-start mx-auto" style="max-width:260px;">
+              <li>✅ Diseño 2D completo</li>
+              <li>✅ Herramientas de precisión</li>
+              <li>✅ DWG nativo</li>
+              <li>✅ Actualizaciones incluidas</li>
+            </ul>
+            <a href="#contacto" class="btn btn-outline-dark w-100 mt-3">Solicitar Información</a>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="p-4 bg-white rounded-4 card-licencia card-popular text-center h-100">
+            <div class="badge bg-danger text-white mb-2">Más Popular</div>
+            <h5 class="fw-bold">AutoCAD 2024</h5>
+            <p class="text-muted">Solución completa 2D/3D</p>
+            <ul class="list-unstyled text-start mx-auto" style="max-width:260px;">
+              <li>✅ 2D & 3D</li>
+              <li>✅ Soporte premium</li>
+              <li>✅ Aplicaciones móviles</li>
+              <li>✅ Almacenamiento en la nube</li>
+            </ul>
+            <a href="#contacto" class="btn btn-primary w-100 mt-3">Más Popular</a>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="p-4 bg-white rounded-4 card-licencia text-center h-100">
+            <h5 class="fw-bold">AutoCAD Especializado</h5>
+            <p class="text-muted">Architecture / Mechanical / Electrical</p>
+            <ul class="list-unstyled text-start mx-auto" style="max-width:260px;">
+              <li>✅ Bibliotecas especializadas</li>
+              <li>✅ Capacitación</li>
+              <li>✅ Consultoría técnica</li>
+            </ul>
+            <a href="#contacto" class="btn btn-outline-dark w-100 mt-3">Consultar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="row align-items-center mt-5 g-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="col-md-6">
+          <div class="p-4 bg-white rounded-4 shadow-sm">
+            <h5 class="fw-bold">Licencias Empresariales y Educativas</h5>
+            <p class="text-muted">Descuentos por volumen y paquetes para instituciones.</p>
+            <ul class="list-unstyled">
+              <li>✅ Descuentos hasta 30%</li>
+              <li>✅ Licencias educativas 50% off</li>
+              <li>✅ Soporte dedicado</li>
+            </ul>
+            <a href="#contacto" class="btn btn-primary mt-2">Solicitar Cotización</a>
+          </div>
+        </div>
+        <div class="col-md-6 text-center">
+          <img src="https://i.imgur.com/Fi4J1bm.png" class="img-fluid rounded-4 shadow-sm" alt="Licencias AutoCAD">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section id="testimonios" class="testimonios">
+    <div class="container">
+      <div class="text-center mb-4" data-aos="fade-up">
+        <h2 class="fw-bold">Lo Que Dicen Nuestros Clientes</h2>
+        <p class="text-muted">Miles de profesionales confían en nosotros.</p>
+      </div>
+
+      <div class="row g-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="col-md-4">
+          <div class="p-4 bg-white rounded-4 testimonio-card h-100">
+            <div class="d-flex align-items-center mb-3">
+              <img src="https://i.imgur.com/1gZb7QJ.png" alt="Cliente 1" class="me-3" style="height:50px;width:50px;border-radius:50%;object-fit:cover;">
+              <div>
+                <h6 class="fw-bold mb-0">Ing. Carlos Mendoza</h6>
+                <small class="text-muted d-block">Director de Proyectos — Constructora Moderna SA</small>
+              </div>
+            </div>
+            <p class="text-warning mb-1">★★★★★</p>
+            <p class="text-muted fst-italic">"Excelente servicio y soporte técnico. Las licencias llegaron inmediatamente."</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="p-4 bg-white rounded-4 testimonio-card h-100">
+            <div class="d-flex align-items-center mb-3">
+              <img src="https://i.imgur.com/Xb1wgmv.png" alt="Cliente 2" class="me-3" style="height:50px;width:50px;border-radius:50%;object-fit:cover;">
+              <div>
+                <h6 class="fw-bold mb-0">Arq. María González</h6>
+                <small class="text-muted d-block">Arquitecta Senior — Estudio Vanguardia</small>
+              </div>
+            </div>
+            <p class="text-warning mb-1">★★★★★</p>
+            <p class="text-muted fst-italic">"Llevamos años usando sus licencias, soporte de primera."</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="p-4 bg-white rounded-4 testimonio-card h-100">
+            <div class="d-flex align-items-center mb-3">
+              <img src="https://i.imgur.com/rEcfMFz.png" alt="Cliente 3" class="me-3" style="height:50px;width:50px;border-radius:50%;object-fit:cover;">
+              <div>
+                <h6 class="fw-bold mb-0">Ing. Roberto Silva</h6>
+                <small class="text-muted d-block">Jefe de Diseño Mecánico — Industrias Técnicas</small>
+              </div>
+            </div>
+            <p class="text-warning mb-1">★★★★★</p>
+            <p class="text-muted fst-italic">"La atención personalizada mejoró nuestra productividad."</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 text-center" data-aos="fade-up" data-aos-delay="200">
+        <h4 class="fw-bold mb-2">¿Quieres Ser Nuestro Próximo Cliente Satisfecho?</h4>
+        <p class="text-muted mb-4">Obtén tu licencia de AutoCAD hoy mismo.</p>
+        <a href="#contacto" class="btn btn-primary btn-lg">Comenzar Ahora</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO: formulario Formspree -->
+  <section id="contacto" class="contacto-section">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <h2 class="fw-bold text-primary">Contáctanos</h2>
+        <p class="text-muted">Solicita tu cotización o asesoría especializada.</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Info -->
+        <div class="col-md-6 col-lg-5" data-aos="fade-right">
+          <div class="p-4 bg-white rounded-4 shadow-sm h-100">
+            <h5 class="fw-bold mb-3 text-primary">📍 Oficina Principal</h5>
+            <p><i class="bi bi-geo-alt-fill text-primary"></i> Av. Tecnológica 123, Ciudad de México, CDMX</p>
+            <p><i class="bi bi-telephone-fill text-primary"></i> +52 55 1234 5678</p>
+            <p><i class="bi bi-envelope-fill text-primary"></i> ventas@autocadlicencias.com</p>
+            <p><i class="bi bi-clock-fill text-primary"></i> Lun-Vie: 9:00 - 18:00</p>
+            <hr />
+            <a href="https://wa.me/51987654321" target="_blank" rel="noopener" class="btn btn-success w-100">
+              <i class="bi bi-whatsapp"></i> Chatear por WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="col-md-6 col-lg-7" data-aos="fade-left">
+          <form id="contact-form" class="p-4 bg-white rounded-4 shadow-sm" action="https://formspree.io/f/tu_codigo_aqui" method="POST">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="nombre" class="form-label">Nombre completo</label>
+                <input id="nombre" name="nombre" class="form-control" type="text" placeholder="Tu nombre" required>
+              </div>
+
+              <div class="col-md-6">
+                <label for="email" class="form-label">Email</label>
+                <input id="email" name="_replyto" class="form-control" type="email" placeholder="nombre@empresa.com" required>
+              </div>
+
+              <div class="col-md-4">
+                <label for="codigoPais" class="form-label">Código de país</label>
+                <select id="codigoPais" name="codigoPais" class="form-select" required>
+                  <option value="">Seleccionar</option>
+                  <option value="+1">🇺🇸 +1 (EE. UU. / Canadá)</option>
+                  <option value="+52">🇲🇽 +52 (México)</option>
+                  <option value="+57">🇨🇴 +57 (Colombia)</option>
+                  <option value="+58">🇻🇪 +58 (Venezuela)</option>
+                  <option value="+51">🇵🇪 +51 (Perú)</option>
+                  <option value="+54">🇦🇷 +54 (Argentina)</option>
+                  <option value="+56">🇨🇱 +56 (Chile)</option>
+                  <option value="+593">🇪🇨 +593 (Ecuador)</option>
+                  <option value="+507">🇵🇦 +507 (Panamá)</option>
+                  <option value="+505">🇳🇮 +505 (Nicaragua)</option>
+                  <option value="+502">🇬🇹 +502 (Guatemala)</option>
+                  <option value="+503">🇸🇻 +503 (El Salvador)</option>
+                  <option value="+504">🇭🇳 +504 (Honduras)</option>
+                  <option value="+591">🇧🇴 +591 (Bolivia)</option>
+                  <option value="+595">🇵🇾 +595 (Paraguay)</option>
+                  <option value="+598">🇺🇾 +598 (Uruguay)</option>
+                  <option value="+34">🇪🇸 +34 (España)</option>
+                  <option value="+33">🇫🇷 +33 (Francia)</option>
+                  <option value="+39">🇮🇹 +39 (Italia)</option>
+                  <option value="+44">🇬🇧 +44 (Reino Unido)</option>
+                  <option value="+49">🇩🇪 +49 (Alemania)</option>
+                  <option value="+81">🇯🇵 +81 (Japón)</option>
+                  <option value="+86">🇨🇳 +86 (China)</option>
+                  <option value="+7">🇷🇺 +7 (Rusia)</option>
+                  <option value="+61">🇦🇺 +61 (Australia)</option>
+                  <option value="+971">🇦🇪 +971 (Emiratos Árabes)</option>
+                </select>
+              </div>
+
+              <div class="col-md-8">
+                <label for="telefono" class="form-label">Teléfono</label>
+                <input id="telefono" name="telefono" class="form-control" type="tel" placeholder="999 123 456" required>
+              </div>
+
+              <div class="col-12">
+                <label for="mensaje" class="form-label">Mensaje</label>
+                <textarea id="mensaje" name="mensaje" class="form-control" rows="4" placeholder="Cuéntanos qué licencia necesitas..." required></textarea>
+              </div>
+
+              <div class="col-12 text-center">
+                <button type="submit" class="btn btn-primary px-4">Enviar mensaje</button>
+              </div>
+            </div>
+          </form>
+
+          <div id="form-message" class="text-center mt-3 fw-semibold"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHATSAPP FLOTA -->
+  <a href="https://wa.me/51987654321" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chatear por WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- FOOTER -->
+  <footer class="footer mt-5">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-logo mb-2" style="font-weight:700;font-size:1.25rem;color:var(--text);">🇵🇪 AutoCAD Licencias Pro</div>
+          <p style="color:var(--muted)">Distribuidor autorizado con más de 10 años de experiencia en licencias oficiales de software CAD.</p>
+          <div class="mt-3">
+            <a href="#" class="me-2" aria-label="facebook"><i class="bi bi-facebook" style="font-size:1.1rem;color:var(--muted)"></i></a>
+            <a href="#" class="me-2" aria-label="linkedin"><i class="bi bi-linkedin" style="font-size:1.1rem;color:var(--muted)"></i></a>
+            <a href="#" class="me-2" aria-label="youtube"><i class="bi bi-youtube" style="font-size:1.1rem;color:var(--muted)"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-3">
+          <h6 style="color:var(--text)">Productos</h6>
+          <ul class="list-unstyled">
+            <li><a href="#productos">AutoCAD 2024</a></li>
+            <li><a href="#licencias">AutoCAD LT</a></li>
+            <li><a href="#licencias">AutoCAD Architecture</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-3">
+          <h6 style="color:var(--text)">Servicios</h6>
+          <ul class="list-unstyled">
+            <li><a href="#contacto">Soporte Técnico</a></li>
+            <li><a href="#contacto">Licencias Empresariales</a></li>
+            <li><a href="#contacto">Licencias Educativas</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom text-center mt-4 pt-3" style="border-top:1px solid rgba(255,255,255,0.03);">
+        <p class="mb-0" style="color:var(--muted)">© <span id="year"></span> AutoCAD Licencias Pro. AutoCAD es marca registrada de Autodesk, Inc. • <a href="#" style="color:var(--muted)">Política de Privacidad</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS: Bootstrap, AOS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+    // AOS init
+    AOS.init({ duration: 700, once: true });
+
+    // Fill current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* THEME TOGGLE (sun <-> moon animated) */
+    (function themeToggleInit() {
+      const root = document.documentElement;
+      const toggle = document.getElementById('themeToggle');
+      const storageKey = 'aclicencias_theme'; // 'dark' or 'light'
+
+      // Apply saved preference
+      const saved = localStorage.getItem(storageKey);
+      if (saved === 'dark') root.classList.add('dark');
+
+      // Toggle handler
+      toggle.addEventListener('click', () => {
+        const isDark = root.classList.toggle('dark');
+        localStorage.setItem(storageKey, isDark ? 'dark' : 'light');
+        // brief haptic-like effect (small scale)
+        toggle.animate([{ transform: 'scale(1)' }, { transform: 'scale(.96)' }, { transform: 'scale(1)' }], { duration: 220 });
+      });
+    })();
+
+    // Autodetección del país (ipapi.co)
+    (function detectCountryCode() {
+      const select = document.getElementById('codigoPais');
+      if (!select) return;
+      fetch('https://ipapi.co/json/')
+        .then(r => r.json())
+        .then(data => {
+          const calling = data.country_calling_code;
+          if (!calling) return;
+          for (let opt of select.options) {
+            if (opt.value === calling) { opt.selected = true; break; }
+          }
+        })
+        .catch(() => console.warn('No se pudo detectar país (ipapi).'));
+    })();
+
+    // Submit form with fetch (Formspree) -> show friendly message, no redirect
+    (function handleFormSubmission() {
+      const contactForm = document.getElementById('contact-form');
+      const messageDiv = document.getElementById('form-message');
+      if (!contactForm) return;
+
+      contactForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        messageDiv.textContent = '';
+        const submitBtn = contactForm.querySelector('[type="submit"]');
+        const initialText = submitBtn ? submitBtn.innerHTML : null;
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.innerHTML = 'Enviando...'; }
+
+        fetch(contactForm.action, {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: { 'Accept': 'application/json' }
+        })
+        .then(response => {
+          if (response.ok) {
+            messageDiv.style.color = 'green';
+            messageDiv.textContent = '✅ ¡Gracias! Tu mensaje ha sido enviado. Te contactaremos pronto.';
+            contactForm.reset();
+          } else {
+            return response.json().then(data => {
+              throw new Error((data && data.error) ? data.error : 'Error al enviar');
+            });
+          }
+        })
+        .catch((err) => {
+          console.error(err);
+          messageDiv.style.color = '#8b0000';
+          messageDiv.textContent = '⚠️ Ocurrió un error al enviar. Intenta nuevamente o escríbenos por WhatsApp.';
+        })
+        .finally(() => {
+          if (submitBtn) { submitBtn.disabled = false; if (initialText) submitBtn.innerHTML = initialText; }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
